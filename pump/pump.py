@@ -13,6 +13,9 @@ class PeristalticPump:
         pressure_requirement: float,
         flow_rate_requirement: float,
         number_of_rollers: int = 3,
+        tube: Tube | None = None,
+        roller: Roller | None = None
+        
     ) -> None:
         """Initialize the PeristalticPump with requirements.
 
@@ -24,7 +27,12 @@ class PeristalticPump:
         self.pressure_requirement = pressure_requirement
         self.flow_rate_requirement = flow_rate_requirement
         self.number_of_rollers = number_of_rollers
-        self._initialize_subcomponents()
+        if not tube or not roller:
+            print("Log: subcomponents are defaults")
+            self._initialize_subcomponents()
+        else:
+            self.tube = tube
+            self.roller = roller
         self._calculate_forces()
         self._calculate_angular_velocity()
 
